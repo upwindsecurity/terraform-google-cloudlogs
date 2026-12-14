@@ -78,6 +78,12 @@ variable "integration_type" {
   }
 }
 
+variable "manage_organization_iam" {
+  description = "Create the organization-level roles/logging.viewer binding of the runner service account when integration_type is ORGANIZATION. Set to false when another tool (for example Terraform in a separate repository, or Cloud Foundation Fabric FAST) owns the organization IAM policy: the module then creates no organization-level binding and does not need organization IAM admin rights. Grant roles/logging.viewer to the upwind_runner_sa_email output at organization level instead, before finishing onboarding in the Upwind console. Has no effect for FOLDER and PROJECT."
+  type        = bool
+  default     = true
+}
+
 variable "folder_id" {
   description = "The GCP folder ID to create the log sink for. Required when integration_type is FOLDER. Use included_project_ids or excluded_project_ids to filter projects within the folder."
   type        = string
