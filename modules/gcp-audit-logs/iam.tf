@@ -18,8 +18,9 @@ resource "google_pubsub_topic_iam_member" "runner_sa_topic_binding" {
 # roles/iam.organizationRoleAdmin from the customer running Terraform.
 # Trade-off: roles/logging.viewer grants broader read-only logging access beyond just
 # logging.sinks.get — this is intentional to eliminate the org admin requirement.
+# Skipped when manage_organization_iam is false: the binding is then owned by whoever manages the organization IAM policy.
 resource "google_organization_iam_member" "log_sink_reader_binding" {
-  count  = var.integration_type == "ORGANIZATION" ? 1 : 0
+  count  = var.integration_type == "ORGANIZATION" && var.manage_organization_iam ? 1 : 0
   org_id = var.gcp_organization_id
   role   = "roles/logging.viewer"
   member = "serviceAccount:${google_service_account.upwind_audit_logs_runner_sa.email}"
